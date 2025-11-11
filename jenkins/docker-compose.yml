@@ -1,0 +1,14 @@
+version: '3.8'  # Docker Compose file format version
+
+services:
+  jenkins:  # Service name
+    image: jenkins/jenkins:lts  # Official Jenkins image, LTS (Long Term Support) version
+    container_name: jenkins  # Name of the running container
+    ports:
+      - "8080:8080"   # Web UI port: host:container (access Jenkins at localhost:8080)
+      - "50000:50000" # Agent port: for Jenkins build agents to connect
+    volumes:
+      # Mount local directory to container path for data persistence
+      # All Jenkins data (jobs, plugins, configs) saved here survives container restarts
+      - ./jenkins_home:/var/jenkins_home
+    restart: unless-stopped  # Auto-restart container if it crashes (but not if manually stopped)
